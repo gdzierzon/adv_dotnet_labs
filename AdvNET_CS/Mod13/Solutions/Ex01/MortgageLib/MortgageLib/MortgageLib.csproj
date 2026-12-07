@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Step 4: the version now lives in the project file (no AssemblyInfo.cs).
+         Version 1.5.0 produces AssemblyVersion 1.5.0.0 and package version 1.5.0. -->
+    <Version>1.5.0</Version>
+
+    <!-- Step 6: "install in the GAC" becomes "publish a NuGet package".
+         Right-click the project > Pack (or: dotnet pack) writes the .nupkg here. -->
+    <PackageId>MortgageLib</PackageId>
+    <Authors>Advanced .NET student</Authors>
+    <Description>Mortgage calculator shared library (Module 13 lab).</Description>
+    <PackageOutputPath>$(MSBuildProjectDirectory)\..\..\..\..\..\LocalFeed</PackageOutputPath>
+
+    <!-- Steps 3-4 (optional on .NET 10): strong naming still compiles, but the
+         .NET runtime ignores strong names when loading assemblies. -->
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>MortgageLib.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+
+</Project>

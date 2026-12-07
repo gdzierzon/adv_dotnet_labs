@@ -1,0 +1,35 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <Categories>
+    <CategoryID>1</CategoryID>
+    <CategoryName>Beverages</CategoryName>
+  </Categories>
+  <Categories>
+    <CategoryID>2</CategoryID>
+    <CategoryName>Condiments</CategoryName>
+  </Categories>
+  <Categories>
+    <CategoryID>3</CategoryID>
+    <CategoryName>Confections</CategoryName>
+  </Categories>
+  <Categories>
+    <CategoryID>4</CategoryID>
+    <CategoryName>Dairy Products</CategoryName>
+  </Categories>
+  <Categories>
+    <CategoryID>5</CategoryID>
+    <CategoryName>Grains/Cereals</CategoryName>
+  </Categories>
+  <Categories>
+    <CategoryID>6</CategoryID>
+    <CategoryName>Meat/Poultry</CategoryName>
+  </Categories>
+  <Categories>
+    <CategoryID>7</CategoryID>
+    <CategoryName>Produce</CategoryName>
+  </Categories>
+  <Categories>
+    <CategoryID>8</CategoryID>
+    <CategoryName>Seafood</CategoryName>
+  </Categories>
+</NewDataSet>

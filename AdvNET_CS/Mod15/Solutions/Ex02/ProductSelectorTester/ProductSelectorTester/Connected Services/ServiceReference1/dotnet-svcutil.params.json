@@ -1,0 +1,16 @@
+{
+  "providerId": "Microsoft.Tools.ServiceModel.Svcutil",
+  "version": "8.0.0",
+  "options": {
+    "inputs": [
+      "http://localhost:9876/ProductService?wsdl"
+    ],
+    "namespaceMappings": [
+      "*, ProductSelectorTester.ServiceReference1"
+    ],
+    "outputFile": "Reference.cs",
+    "sync": true,
+    "targetFramework": "net10.0-windows",
+    "typeReuseMode": "All"
+  }
+}

@@ -1,0 +1,6 @@
+101|Teresa Flores|105,52|9 febrero 2008
+102|Sylvia Garcia|2967,00|14 febrero 2008
+103|Roberto Reyes|1034,66|12 marzo 2008
+104|Lupita Sanchez|27,50|16 abril 2008
+105|Carlos Miranda|199,00|21 mayo 2008
+106|Paulo Morales|765,00|24 junio 2008

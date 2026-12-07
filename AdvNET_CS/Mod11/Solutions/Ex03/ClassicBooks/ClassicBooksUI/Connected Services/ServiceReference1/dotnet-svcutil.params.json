@@ -1,0 +1,16 @@
+{
+  "providerId": "Microsoft.Tools.ServiceModel.Svcutil",
+  "version": "8.0.0",
+  "options": {
+    "inputs": [
+      "http://localhost:55630/BookService.svc?wsdl"
+    ],
+    "namespaceMappings": [
+      "*, ClassicBooksUI.ServiceReference1"
+    ],
+    "outputFile": "Reference.cs",
+    "sync": true,
+    "targetFramework": "net10.0-windows",
+    "typeReuseMode": "All"
+  }
+}

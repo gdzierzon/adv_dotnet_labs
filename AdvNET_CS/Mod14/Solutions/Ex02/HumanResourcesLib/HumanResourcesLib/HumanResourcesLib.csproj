@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="AttributesLib">
+      <HintPath>..\..\..\Ex01\AttributesLib\AttributesLib\bin\Debug\net10.0\AttributesLib.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

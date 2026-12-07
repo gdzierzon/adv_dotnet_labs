@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Service and UI",
+    "Projects": [
+      {
+        "Path": "ClassicBooksWCFService\ClassicBooksWCFService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ClassicBooksUI\ClassicBooksUI.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
