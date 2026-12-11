@@ -1,60 +1,60 @@
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
 using System.Reflection;
-using System.Collections;
-using System.IO;
 using AttributesLib;
 
+namespace MainApp;
 
-namespace MainApp
+public partial class Form1 : Form
 {
-    public partial class Form1 : Form
+    // Maps each form's [FormDescription] text to its discovered System.Type
+    private readonly Dictionary<string, Type> _formTypes = new();
+
+    public Form1()
     {
-        private Assembly asm = null!;   // loaded in Form1_Load
-        private Dictionary<string, string> formData = new Dictionary<string, string>();
+        InitializeComponent();
+    }
 
-        public Form1()
+    private void Form1_Load(object? sender, EventArgs e)
+    {
+        string configuredPath = Properties.Settings.Default.LibraryPath;
+        string path = Path.IsPathRooted(configuredPath)
+            ? configuredPath
+            : Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, configuredPath));
+
+        if (!File.Exists(path))
         {
-            InitializeComponent();
+            MessageBox.Show(
+                $"Could not find HumanResourcesLib.dll at:\n{path}\n\nBuild Ex01 (AttributesLib) and Ex02 (HumanResourcesLib) first.",
+                "Plugin Assembly Not Found",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+            return;
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        Assembly asm = Assembly.LoadFrom(path);
+
+        foreach (Type ty in asm.GetTypes())
         {
-           
-                string path = Properties.Settings.Default.LibraryPath;  //it can't find this file
-
-                asm = Assembly.LoadFrom(path);
-
-                foreach (Type ty in asm.GetTypes())
-                {
-                    if (ty.IsSubclassOf(typeof(Form)))
-                    {
-                        object[] attr = ty.GetCustomAttributes(typeof(FormDescriptionAttribute), false);
-                        string description = ((FormDescriptionAttribute)attr[0]).Description;
-
-                        listBox1.Items.Add(description);
-                        formData[description] = ty.FullName!;
-                        // store fullname because we will need
-                        // it to create the form later
-                    }
-                }
-           
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            if (listBox1.SelectedIndex >= 0)
+            if (ty.IsSubclassOf(typeof(Form)) && !ty.IsAbstract)
             {
-                string descriptiveName = listBox1.SelectedItem!.ToString()!;
-                string fullName = (string)formData[descriptiveName];
-                Form theForm = (Form)asm.CreateInstance(fullName)!;
-                theForm.ShowDialog();
+                FormDescriptionAttribute? attr = ty.GetCustomAttribute<FormDescriptionAttribute>();
+                if (attr is null)
+                {
+                    continue;
+                }
+
+                listBox1.Items.Add(attr.Description);
+                _formTypes[attr.Description] = ty;
             }
+        }
+    }
+
+    private void button1_Click(object? sender, EventArgs e)
+    {
+        if (listBox1.SelectedItem is string descriptiveName &&
+            _formTypes.TryGetValue(descriptiveName, out Type? formType) &&
+            Activator.CreateInstance(formType) is Form theForm)
+        {
+            theForm.ShowDialog();
         }
     }
 }

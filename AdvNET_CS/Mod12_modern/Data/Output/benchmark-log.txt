@@ -1,0 +1,1 @@
+05:28:49 | Parallel.ForEachAsync + FrozenDict |   0.28s (   281 ms) |   1.0x vs baseline | 60,000 rows | ¤379,136,938

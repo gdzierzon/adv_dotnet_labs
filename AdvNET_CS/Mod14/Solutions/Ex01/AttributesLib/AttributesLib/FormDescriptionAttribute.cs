@@ -1,19 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Reflection;
+namespace AttributesLib;
 
-namespace AttributesLib
+[AttributeUsage(AttributeTargets.Class)]
+public sealed class FormDescriptionAttribute : Attribute
 {
-    [AttributeUsage(AttributeTargets.Class)]
-    public class FormDescriptionAttribute : Attribute
-    {
-        public string Description { get; protected set; }
+    public string Description { get; }
 
-        public FormDescriptionAttribute(string description)
-        {
-            Description = description;
-        } 
+    public FormDescriptionAttribute(string description)
+    {
+        Description = description;
     }
 }
